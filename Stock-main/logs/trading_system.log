@@ -1,0 +1,169 @@
+2025-10-14 17:22:39,371 - [34mroot[0m - [32mINFO[0m - logging_config.py:146 - setup_logging() - ==================================================
+2025-10-14 17:22:39,372 - [34mroot[0m - [32mINFO[0m - logging_config.py:147 - setup_logging() - Trading System Logging Initialized
+2025-10-14 17:22:39,372 - [34mroot[0m - [32mINFO[0m - logging_config.py:148 - setup_logging() - Log Level: INFO
+2025-10-14 17:22:39,372 - [34mroot[0m - [32mINFO[0m - logging_config.py:149 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 17:22:39,372 - [34mroot[0m - [32mINFO[0m - logging_config.py:150 - setup_logging() - Startup Time: 2025-10-14T17:22:39.372993
+2025-10-14 17:22:39,374 - [34mroot[0m - [32mINFO[0m - logging_config.py:151 - setup_logging() - ==================================================
+2025-10-14 17:22:39,374 - [34mweb_app[0m - [32mINFO[0m - web_app.py:53 - __init__() - Initializing Trading System Web Interface...
+2025-10-14 17:22:39,374 - [34mdata_fetcher[0m - [32mINFO[0m - data_fetcher.py:22 - __init__() - Real Data Fetcher initialized with yfinance
+2025-10-14 17:22:39,375 - [34mfast_portfolio_manager[0m - [32mINFO[0m - fast_portfolio_manager.py:35 - load_portfolios() - Loaded 1 portfolios
+2025-10-14 17:22:39,375 - [34mportfolio_manager[0m - [32mINFO[0m - portfolio_manager.py:17 - __init__() - Mock Portfolio Manager initialized
+2025-10-14 17:22:39,375 - [34mtechnical_analysis[0m - [32mINFO[0m - technical_analysis.py:20 - __init__() - Real Technical Analyzer initialized with TA library
+2025-10-14 17:22:39,376 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:43 - __init__() - Real Neural Network initialized. Trained: False
+2025-10-14 17:22:39,376 - [34mtrade_classifier[0m - [32mINFO[0m - trade_classifier.py:30 - __init__() - Mock Trade Classifier initialized
+2025-10-14 17:22:39,377 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:41 - __init__() - Mock Warning System initialized
+2025-10-14 17:22:39,377 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:46 - add_alert_callback() - Alert callback added
+2025-10-14 17:22:39,377 - [34mweb_app[0m - [32mINFO[0m - web_app.py:67 - __init__() - Trading System Web Interface initialized successfully
+2025-10-14 17:22:39,377 - [34mweb_app[0m - [32mINFO[0m - web_app.py:91 - <module>() - Trading system initialized for web interface
+2025-10-14 17:22:41,549 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: ejlIQoXKKS6lRRKoAAAB
+2025-10-14 17:24:07,674 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: J8wxIeri9bJNHD0FAAAD
+2025-10-14 17:24:12,273 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: J8wxIeri9bJNHD0FAAAD
+2025-10-14 17:24:12,320 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: sjBHL2m-d8uWWz9NAAAF
+2025-10-14 17:24:13,206 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: 1HnEhnKRR6lyWjibAAAH
+2025-10-14 17:24:13,229 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: sjBHL2m-d8uWWz9NAAAF
+2025-10-14 17:24:25,910 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: 1HnEhnKRR6lyWjibAAAH
+2025-10-14 17:24:25,939 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: P7x9nDO5-d9jJrcmAAAJ
+2025-10-14 17:24:28,765 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: P7x9nDO5-d9jJrcmAAAJ
+2025-10-14 17:24:28,801 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: _X5-uKgZ_VJlyLYdAAAL
+2025-10-14 17:24:30,180 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: _X5-uKgZ_VJlyLYdAAAL
+2025-10-14 17:24:30,205 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: 9UJYm6ZeVb2--OjAAAAN
+2025-10-14 17:24:30,451 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: 9UJYm6ZeVb2--OjAAAAN
+2025-10-14 17:24:30,494 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: B6drbIpWzKYY785aAAAP
+2025-10-14 17:24:30,618 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: B6drbIpWzKYY785aAAAP
+2025-10-14 17:24:30,665 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: 6MtP-Y06lOb4bB80AAAR
+2025-10-14 17:24:30,773 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: 6MtP-Y06lOb4bB80AAAR
+2025-10-14 17:24:30,820 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: chpZhTiJUwkSUv1MAAAT
+2025-10-14 17:24:30,933 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: chpZhTiJUwkSUv1MAAAT
+2025-10-14 17:24:30,970 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: SOmodEur4wGN0lnSAAAV
+2025-10-14 17:24:31,090 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: SOmodEur4wGN0lnSAAAV
+2025-10-14 17:24:31,132 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: MM1fU11Wm7qwIp3qAAAX
+2025-10-14 17:24:31,253 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: MM1fU11Wm7qwIp3qAAAX
+2025-10-14 17:24:31,301 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: zfUtL-0ok1-gJzrbAAAZ
+2025-10-14 17:24:31,418 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: zfUtL-0ok1-gJzrbAAAZ
+2025-10-14 17:24:31,466 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: zZlQg5hF86TW4DeUAAAb
+2025-10-14 17:24:31,583 - [34mweb_app[0m - [32mINFO[0m - web_app.py:441 - handle_disconnect() - Client disconnected: zZlQg5hF86TW4DeUAAAb
+2025-10-14 17:24:31,629 - [34mweb_app[0m - [32mINFO[0m - web_app.py:435 - handle_connect() - Client connected: PWkeWV19cyPp2_xfAAAd
+2025-10-14 17:32:34,761 - [34mroot[0m - [32mINFO[0m - logging_config.py:146 - setup_logging() - ==================================================
+2025-10-14 17:32:34,761 - [34mroot[0m - [32mINFO[0m - logging_config.py:147 - setup_logging() - Trading System Logging Initialized
+2025-10-14 17:32:34,761 - [34mroot[0m - [32mINFO[0m - logging_config.py:148 - setup_logging() - Log Level: INFO
+2025-10-14 17:32:34,761 - [34mroot[0m - [32mINFO[0m - logging_config.py:149 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 17:32:34,761 - [34mroot[0m - [32mINFO[0m - logging_config.py:150 - setup_logging() - Startup Time: 2025-10-14T17:32:34.761427
+2025-10-14 17:32:34,761 - [34mroot[0m - [32mINFO[0m - logging_config.py:151 - setup_logging() - ==================================================
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:169 - log_system_info() - System Configuration:
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:170 - log_system_info() - Data Path: C:\College\money\data
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:171 - log_system_info() - Model Path: C:\College\money\models\trading_model.h5
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:172 - log_system_info() - Logs Path: C:\College\money\logs
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:173 - log_system_info() - Warning System Enabled: True
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:174 - log_system_info() - Warning Check Interval: 300s
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:178 - log_system_info() - NASDAQ: {'suffix': '', 'timezone': 'America/New_York', 'market_hours': {'open': '09:30', 'close': '16:00'}}
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:178 - log_system_info() - NSE: {'suffix': '.NS', 'timezone': 'Asia/Kolkata', 'market_hours': {'open': '09:15', 'close': '15:30'}}
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:178 - log_system_info() - HKEX: {'suffix': '.HK', 'timezone': 'Asia/Hong_Kong', 'market_hours': {'open': '09:30', 'close': '16:00'}}
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:182 - log_system_info() - NASDAQ Popular Stocks: 8
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:182 - log_system_info() - NSE Popular Stocks: 8
+2025-10-14 17:32:34,761 - [34msystem_info[0m - [32mINFO[0m - logging_config.py:182 - log_system_info() - HKEX Popular Stocks: 8
+2025-10-14 17:32:35,190 - [34mnumexpr.utils[0m - [32mINFO[0m - utils.py:148 - _init_num_threads() - Note: NumExpr detected 12 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2025-10-14 17:32:35,190 - [34mnumexpr.utils[0m - [32mINFO[0m - utils.py:160 - _init_num_threads() - NumExpr defaulting to 8 threads.
+2025-10-14 17:45:36,293 - [34mroot[0m - [32mINFO[0m - logging_config.py:146 - setup_logging() - ==================================================
+2025-10-14 17:45:36,294 - [34mroot[0m - [32mINFO[0m - logging_config.py:147 - setup_logging() - Trading System Logging Initialized
+2025-10-14 17:45:36,294 - [34mroot[0m - [32mINFO[0m - logging_config.py:148 - setup_logging() - Log Level: INFO
+2025-10-14 17:45:36,294 - [34mroot[0m - [32mINFO[0m - logging_config.py:149 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 17:45:36,294 - [34mroot[0m - [32mINFO[0m - logging_config.py:150 - setup_logging() - Startup Time: 2025-10-14T17:45:36.294647
+2025-10-14 17:45:36,294 - [34mroot[0m - [32mINFO[0m - logging_config.py:151 - setup_logging() - ==================================================
+2025-10-14 17:45:36,294 - [34mweb_app[0m - [32mINFO[0m - web_app.py:53 - __init__() - Initializing Trading System Web Interface...
+2025-10-14 17:45:36,295 - [34mdata_fetcher[0m - [32mINFO[0m - data_fetcher.py:22 - __init__() - Real Data Fetcher initialized with yfinance
+2025-10-14 17:45:36,295 - [34mfast_portfolio_manager[0m - [32mINFO[0m - fast_portfolio_manager.py:35 - load_portfolios() - Loaded 1 portfolios
+2025-10-14 17:45:36,297 - [34mportfolio_manager[0m - [32mINFO[0m - portfolio_manager.py:17 - __init__() - Mock Portfolio Manager initialized
+2025-10-14 17:45:36,297 - [34mtechnical_analysis[0m - [32mINFO[0m - technical_analysis.py:20 - __init__() - Real Technical Analyzer initialized with TA library
+2025-10-14 17:45:36,297 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:43 - __init__() - Real Neural Network initialized. Trained: False
+2025-10-14 17:45:36,297 - [34mtrade_classifier[0m - [32mINFO[0m - trade_classifier.py:30 - __init__() - Mock Trade Classifier initialized
+2025-10-14 17:45:36,297 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:41 - __init__() - Mock Warning System initialized
+2025-10-14 17:45:36,298 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:46 - add_alert_callback() - Alert callback added
+2025-10-14 17:45:36,298 - [34mweb_app[0m - [32mINFO[0m - web_app.py:67 - __init__() - Trading System Web Interface initialized successfully
+2025-10-14 17:45:36,298 - [34mweb_app[0m - [32mINFO[0m - web_app.py:91 - <module>() - Trading system initialized for web interface
+2025-10-14 18:55:46,429 - [34mroot[0m - [32mINFO[0m - logging_config.py:146 - setup_logging() - ==================================================
+2025-10-14 18:55:46,430 - [34mroot[0m - [32mINFO[0m - logging_config.py:147 - setup_logging() - Trading System Logging Initialized
+2025-10-14 18:55:46,430 - [34mroot[0m - [32mINFO[0m - logging_config.py:148 - setup_logging() - Log Level: INFO
+2025-10-14 18:55:46,430 - [34mroot[0m - [32mINFO[0m - logging_config.py:149 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 18:55:46,431 - [34mroot[0m - [32mINFO[0m - logging_config.py:150 - setup_logging() - Startup Time: 2025-10-14T18:55:46.431646
+2025-10-14 18:55:46,431 - [34mroot[0m - [32mINFO[0m - logging_config.py:151 - setup_logging() - ==================================================
+2025-10-14 18:55:46,431 - [34mweb_app[0m - [32mINFO[0m - web_app.py:53 - __init__() - Initializing Trading System Web Interface...
+2025-10-14 18:55:46,432 - [34mdata_fetcher[0m - [32mINFO[0m - data_fetcher.py:22 - __init__() - Real Data Fetcher initialized with yfinance
+2025-10-14 18:55:46,433 - [34mfast_portfolio_manager[0m - [32mINFO[0m - fast_portfolio_manager.py:35 - load_portfolios() - Loaded 1 portfolios
+2025-10-14 18:55:46,433 - [34mportfolio_manager[0m - [32mINFO[0m - portfolio_manager.py:17 - __init__() - Mock Portfolio Manager initialized
+2025-10-14 18:55:46,433 - [34mtechnical_analysis[0m - [32mINFO[0m - technical_analysis.py:20 - __init__() - Real Technical Analyzer initialized with TA library
+2025-10-14 18:55:46,434 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:43 - __init__() - Real Neural Network initialized. Trained: False
+2025-10-14 18:55:46,434 - [34mtrade_classifier[0m - [32mINFO[0m - trade_classifier.py:30 - __init__() - Mock Trade Classifier initialized
+2025-10-14 18:55:46,434 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:41 - __init__() - Mock Warning System initialized
+2025-10-14 18:55:46,434 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:46 - add_alert_callback() - Alert callback added
+2025-10-14 18:55:46,435 - [34mweb_app[0m - [32mINFO[0m - web_app.py:67 - __init__() - Trading System Web Interface initialized successfully
+2025-10-14 18:55:46,435 - [34mweb_app[0m - [32mINFO[0m - web_app.py:91 - <module>() - Trading system initialized for web interface
+2025-10-14 21:03:24,119 - [34mroot[0m - [32mINFO[0m - logging_config.py:94 - setup_logging() - ==================================================
+2025-10-14 21:03:24,119 - [34mroot[0m - [32mINFO[0m - logging_config.py:95 - setup_logging() - Trading System Logging Initialized
+2025-10-14 21:03:24,119 - [34mroot[0m - [32mINFO[0m - logging_config.py:96 - setup_logging() - Log Level: INFO
+2025-10-14 21:03:24,119 - [34mroot[0m - [32mINFO[0m - logging_config.py:97 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 21:03:24,119 - [34mroot[0m - [32mINFO[0m - logging_config.py:98 - setup_logging() - Startup Time: 2025-10-14T21:03:24.119137
+2025-10-14 21:03:24,121 - [34mroot[0m - [32mINFO[0m - logging_config.py:99 - setup_logging() - ==================================================
+2025-10-14 21:03:24,121 - [34mweb_app[0m - [32mINFO[0m - web_app.py:31 - __init__() - Initializing Trading System Web Interface...
+2025-10-14 21:03:24,121 - [34mdata_fetcher[0m - [32mINFO[0m - data_fetcher.py:14 - __init__() - Real Data Fetcher initialized with yfinance
+2025-10-14 21:03:24,121 - [34mfast_portfolio_manager[0m - [32mINFO[0m - fast_portfolio_manager.py:22 - load_portfolios() - Loaded 1 portfolios
+2025-10-14 21:03:24,121 - [34mportfolio_manager[0m - [32mINFO[0m - portfolio_manager.py:9 - __init__() - Mock Portfolio Manager initialized
+2025-10-14 21:03:24,121 - [34mtechnical_analysis[0m - [32mINFO[0m - technical_analysis.py:12 - __init__() - Real Technical Analyzer initialized with TA library
+2025-10-14 21:03:24,121 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:30 - __init__() - Real Neural Network initialized. Trained: False
+2025-10-14 21:03:24,121 - [34mtrade_classifier[0m - [32mINFO[0m - trade_classifier.py:20 - __init__() - Mock Trade Classifier initialized
+2025-10-14 21:03:24,121 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:29 - __init__() - Mock Warning System initialized
+2025-10-14 21:03:24,123 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:32 - add_alert_callback() - Alert callback added
+2025-10-14 21:03:24,124 - [34mweb_app[0m - [32mINFO[0m - web_app.py:40 - __init__() - Trading System Web Interface initialized successfully
+2025-10-14 21:03:24,124 - [34mweb_app[0m - [32mINFO[0m - web_app.py:54 - <module>() - Trading system initialized for web interface
+2025-10-14 21:04:35,663 - [34mroot[0m - [32mINFO[0m - logging_config.py:94 - setup_logging() - ==================================================
+2025-10-14 21:04:35,664 - [34mroot[0m - [32mINFO[0m - logging_config.py:95 - setup_logging() - Trading System Logging Initialized
+2025-10-14 21:04:35,664 - [34mroot[0m - [32mINFO[0m - logging_config.py:96 - setup_logging() - Log Level: INFO
+2025-10-14 21:04:35,664 - [34mroot[0m - [32mINFO[0m - logging_config.py:97 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 21:04:35,664 - [34mroot[0m - [32mINFO[0m - logging_config.py:98 - setup_logging() - Startup Time: 2025-10-14T21:04:35.664811
+2025-10-14 21:04:35,665 - [34mroot[0m - [32mINFO[0m - logging_config.py:99 - setup_logging() - ==================================================
+2025-10-14 21:04:35,665 - [34mweb_app[0m - [32mINFO[0m - web_app.py:31 - __init__() - Initializing Trading System Web Interface...
+2025-10-14 21:04:35,665 - [34mdata_fetcher[0m - [32mINFO[0m - data_fetcher.py:14 - __init__() - Real Data Fetcher initialized with yfinance
+2025-10-14 21:04:35,666 - [34mfast_portfolio_manager[0m - [32mINFO[0m - fast_portfolio_manager.py:22 - load_portfolios() - Loaded 1 portfolios
+2025-10-14 21:04:35,666 - [34mportfolio_manager[0m - [32mINFO[0m - portfolio_manager.py:9 - __init__() - Mock Portfolio Manager initialized
+2025-10-14 21:04:35,666 - [34mtechnical_analysis[0m - [32mINFO[0m - technical_analysis.py:12 - __init__() - Real Technical Analyzer initialized with TA library
+2025-10-14 21:04:35,667 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:30 - __init__() - Real Neural Network initialized. Trained: False
+2025-10-14 21:04:35,667 - [34mtrade_classifier[0m - [32mINFO[0m - trade_classifier.py:20 - __init__() - Mock Trade Classifier initialized
+2025-10-14 21:04:35,667 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:29 - __init__() - Mock Warning System initialized
+2025-10-14 21:04:35,667 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:32 - add_alert_callback() - Alert callback added
+2025-10-14 21:04:35,669 - [34mweb_app[0m - [32mINFO[0m - web_app.py:40 - __init__() - Trading System Web Interface initialized successfully
+2025-10-14 21:04:35,669 - [34mweb_app[0m - [32mINFO[0m - web_app.py:54 - <module>() - Trading system initialized for web interface
+2025-10-14 21:09:29,100 - [34mroot[0m - [32mINFO[0m - logging_config.py:94 - setup_logging() - ==================================================
+2025-10-14 21:09:29,101 - [34mroot[0m - [32mINFO[0m - logging_config.py:95 - setup_logging() - Trading System Logging Initialized
+2025-10-14 21:09:29,101 - [34mroot[0m - [32mINFO[0m - logging_config.py:96 - setup_logging() - Log Level: INFO
+2025-10-14 21:09:29,102 - [34mroot[0m - [32mINFO[0m - logging_config.py:97 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 21:09:29,102 - [34mroot[0m - [32mINFO[0m - logging_config.py:98 - setup_logging() - Startup Time: 2025-10-14T21:09:29.102802
+2025-10-14 21:09:29,102 - [34mroot[0m - [32mINFO[0m - logging_config.py:99 - setup_logging() - ==================================================
+2025-10-14 21:09:29,102 - [34mweb_app[0m - [32mINFO[0m - web_app.py:31 - __init__() - Initializing Trading System Web Interface...
+2025-10-14 21:09:29,103 - [34mdata_fetcher[0m - [32mINFO[0m - data_fetcher.py:14 - __init__() - Real Data Fetcher initialized with yfinance
+2025-10-14 21:09:29,103 - [34mfast_portfolio_manager[0m - [32mINFO[0m - fast_portfolio_manager.py:22 - load_portfolios() - Loaded 1 portfolios
+2025-10-14 21:09:29,104 - [34mportfolio_manager[0m - [32mINFO[0m - portfolio_manager.py:9 - __init__() - Mock Portfolio Manager initialized
+2025-10-14 21:09:29,104 - [34mtechnical_analysis[0m - [32mINFO[0m - technical_analysis.py:12 - __init__() - Real Technical Analyzer initialized with TA library
+2025-10-14 21:09:29,452 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:290 - load_model() - Model loaded successfully
+2025-10-14 21:09:29,453 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:30 - __init__() - Real Neural Network initialized. Trained: True
+2025-10-14 21:09:29,453 - [34mtrade_classifier[0m - [32mINFO[0m - trade_classifier.py:20 - __init__() - Mock Trade Classifier initialized
+2025-10-14 21:09:29,453 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:29 - __init__() - Mock Warning System initialized
+2025-10-14 21:09:29,454 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:32 - add_alert_callback() - Alert callback added
+2025-10-14 21:09:29,454 - [34mweb_app[0m - [32mINFO[0m - web_app.py:40 - __init__() - Trading System Web Interface initialized successfully
+2025-10-14 21:09:29,454 - [34mweb_app[0m - [32mINFO[0m - web_app.py:54 - <module>() - Trading system initialized for web interface
+2025-10-14 21:11:41,941 - [34mroot[0m - [32mINFO[0m - logging_config.py:94 - setup_logging() - ==================================================
+2025-10-14 21:11:41,942 - [34mroot[0m - [32mINFO[0m - logging_config.py:95 - setup_logging() - Trading System Logging Initialized
+2025-10-14 21:11:41,942 - [34mroot[0m - [32mINFO[0m - logging_config.py:96 - setup_logging() - Log Level: INFO
+2025-10-14 21:11:41,942 - [34mroot[0m - [32mINFO[0m - logging_config.py:97 - setup_logging() - Logs Directory: C:\College\money\logs
+2025-10-14 21:11:41,943 - [34mroot[0m - [32mINFO[0m - logging_config.py:98 - setup_logging() - Startup Time: 2025-10-14T21:11:41.943566
+2025-10-14 21:11:41,943 - [34mroot[0m - [32mINFO[0m - logging_config.py:99 - setup_logging() - ==================================================
+2025-10-14 21:11:41,943 - [34mweb_app[0m - [32mINFO[0m - web_app.py:31 - __init__() - Initializing Trading System Web Interface...
+2025-10-14 21:11:41,943 - [34mdata_fetcher[0m - [32mINFO[0m - data_fetcher.py:14 - __init__() - Real Data Fetcher initialized with yfinance
+2025-10-14 21:11:41,944 - [34mfast_portfolio_manager[0m - [32mINFO[0m - fast_portfolio_manager.py:22 - load_portfolios() - Loaded 1 portfolios
+2025-10-14 21:11:41,945 - [34mportfolio_manager[0m - [32mINFO[0m - portfolio_manager.py:9 - __init__() - Mock Portfolio Manager initialized
+2025-10-14 21:11:41,945 - [34mtechnical_analysis[0m - [32mINFO[0m - technical_analysis.py:12 - __init__() - Real Technical Analyzer initialized with TA library
+2025-10-14 21:11:42,240 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:290 - load_model() - Model loaded successfully
+2025-10-14 21:11:42,240 - [34mfast_neural_network[0m - [32mINFO[0m - fast_neural_network.py:30 - __init__() - Real Neural Network initialized. Trained: True
+2025-10-14 21:11:42,240 - [34mtrade_classifier[0m - [32mINFO[0m - trade_classifier.py:20 - __init__() - Mock Trade Classifier initialized
+2025-10-14 21:11:42,240 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:29 - __init__() - Mock Warning System initialized
+2025-10-14 21:11:42,241 - [34mwarning_system[0m - [32mINFO[0m - warning_system.py:32 - add_alert_callback() - Alert callback added
+2025-10-14 21:11:42,241 - [34mweb_app[0m - [32mINFO[0m - web_app.py:40 - __init__() - Trading System Web Interface initialized successfully
+2025-10-14 21:11:42,241 - [34mweb_app[0m - [32mINFO[0m - web_app.py:54 - <module>() - Trading system initialized for web interface

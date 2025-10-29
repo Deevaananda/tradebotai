@@ -1,0 +1,398 @@
+﻿{% extends "base.html" %}
+
+{% block title %}System Status - Trading Helper{% endblock %}
+
+{% block content %}
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="page-title">
+        <div class="icon-wrapper">
+            <i class="fas fa-cogs"></i>
+        </div>
+        <div>
+            <h1>System Status</h1>
+            <p class="mb-0" style="color: #94a3b8; font-size: 0.875rem;">Monitor system health and performance</p>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-modern btn-primary-modern" onclick="refreshStatus()">
+            <i class="fas fa-sync-alt"></i>
+            Refresh
+        </button>
+        <button class="btn btn-modern" style="background: rgba(255,255,255,0.1); color: white;" onclick="exportLogs()">
+            <i class="fas fa-download"></i>
+            Export Logs
+        </button>
+    </div>
+</div>
+
+<!-- System Health Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">System Status</div>
+                    <div class="stat-card-value" style="font-size: 1.25rem;" id="systemStatus">Operational</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-check-circle"></i> Healthy
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(16, 185, 129, 0.2); color: var(--success-color);">
+                    <i class="fas fa-server"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Uptime</div>
+                    <div class="stat-card-value" style="font-size: 1.25rem;" id="uptime">0h 0m</div>
+                    <div class="stat-card-change" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                        <i class="fas fa-clock"></i> Running
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">API Calls</div>
+                    <div class="stat-card-value" id="apiCalls">0</div>
+                    <div class="stat-card-change" style="background: rgba(124, 58, 237, 0.2); color: var(--secondary-color);">
+                        <i class="fas fa-exchange-alt"></i> Today
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(124, 58, 237, 0.2); color: var(--secondary-color);">
+                    <i class="fas fa-plug"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Error Count</div>
+                    <div class="stat-card-value" id="errorCount">0</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-shield-alt"></i> Low
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(245, 158, 11, 0.2); color: var(--warning-color);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Components Status -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-6">
+        <div class="stat-card">
+            <h5 class="mb-3">
+                <i class="fas fa-puzzle-piece me-2" style="color: var(--primary-color);"></i>
+                Components Status
+            </h5>
+            
+            <div id="componentsStatus">
+                <div class="d-flex justify-content-between align-items-center mb-3 p-3" style="background: rgba(255,255,255,0.03); border-radius: 12px;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(124, 58, 237, 0.2); border-radius: 10px;">
+                            <i class="fas fa-brain" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Neural Network</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);" id="nnStatus">Loading...</div>
+                        </div>
+                    </div>
+                    <span class="badge-modern badge-success-modern" id="nnBadge">Active</span>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mb-3 p-3" style="background: rgba(255,255,255,0.03); border-radius: 12px;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(16, 185, 129, 0.2); border-radius: 10px;">
+                            <i class="fas fa-database" style="color: var(--success-color);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Data Fetcher</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);" id="dfStatus">Loading...</div>
+                        </div>
+                    </div>
+                    <span class="badge-modern badge-success-modern" id="dfBadge">Active</span>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mb-3 p-3" style="background: rgba(255,255,255,0.03); border-radius: 12px;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(59, 130, 246, 0.2); border-radius: 10px;">
+                            <i class="fas fa-wallet" style="color: #3b82f6;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Portfolio Manager</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);" id="pmStatus">Loading...</div>
+                        </div>
+                    </div>
+                    <span class="badge-modern badge-success-modern" id="pmBadge">Active</span>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center p-3" style="background: rgba(255,255,255,0.03); border-radius: 12px;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(245, 158, 11, 0.2); border-radius: 10px;">
+                            <i class="fas fa-bell" style="color: var(--warning-color);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Warning System</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);" id="wsStatus">Loading...</div>
+                        </div>
+                    </div>
+                    <span class="badge-modern badge-success-modern" id="wsBadge">Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-6">
+        <div class="stat-card">
+            <h5 class="mb-3">
+                <i class="fas fa-globe me-2" style="color: var(--success-color);"></i>
+                Market Status
+            </h5>
+            
+            <div id="marketsStatus">
+                <!-- Markets will be populated here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- System Resources -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="stat-card">
+            <h5 class="mb-3">
+                <i class="fas fa-chart-area me-2" style="color: var(--info-color);"></i>
+                System Resources
+            </h5>
+            
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-size: 0.875rem; color: var(--text-secondary);">CPU Usage</span>
+                            <span style="font-weight: 600;" id="cpuUsage">0%</span>
+                        </div>
+                        <div class="progress-modern">
+                            <div class="progress-bar-modern" id="cpuBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-size: 0.875rem; color: var(--text-secondary);">Memory Usage</span>
+                            <span style="font-weight: 600;" id="memUsage">0%</span>
+                        </div>
+                        <div class="progress-modern">
+                            <div class="progress-bar-modern" id="memBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-size: 0.875rem; color: var(--text-secondary);">Disk Usage</span>
+                            <span style="font-weight: 600;" id="diskUsage">0%</span>
+                        </div>
+                        <div class="progress-modern">
+                            <div class="progress-bar-modern" id="diskBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Logs -->
+<div class="row g-4">
+    <div class="col-12">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">
+                    <i class="fas fa-file-alt me-2" style="color: var(--warning-color);"></i>
+                    Recent Logs
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-sm active" style="background: var(--primary-color); color: white; border: none;" onclick="filterLogs('all')">All</button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="filterLogs('error')">Errors</button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="filterLogs('warning')">Warnings</button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="filterLogs('info')">Info</button>
+                </div>
+            </div>
+            
+            <div id="logsContainer" style="max-height: 400px; overflow-y: auto;">
+                <div class="empty-state">
+                    <i class="fas fa-file-alt"></i>
+                    <h5>No Logs Available</h5>
+                    <p>System logs will appear here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let startTime = Date.now();
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadSystemStatus();
+    startUptimeCounter();
+    
+    // Refresh every 30 seconds
+    setInterval(loadSystemStatus, 30000);
+});
+
+function startUptimeCounter() {
+    setInterval(() => {
+        const uptime = Date.now() - startTime;
+        const hours = Math.floor(uptime / 3600000);
+        const minutes = Math.floor((uptime % 3600000) / 60000);
+        document.getElementById('uptime').textContent = `${hours}h ${minutes}m`;
+    }, 1000);
+}
+
+async function loadSystemStatus() {
+    try {
+        const response = await fetch('/api/system/status');
+        if (response.ok) {
+            const data = await response.json();
+            updateSystemUI(data);
+        }
+    } catch (error) {
+        console.error('Error loading system status:', error);
+        showNotification('Failed to load system status', 'error');
+    }
+}
+
+function updateSystemUI(data) {
+    // Update Neural Network status
+    if (data.neural_network) {
+        const nnStatus = document.getElementById('nnStatus');
+        const nnBadge = document.getElementById('nnBadge');
+        
+        if (data.neural_network.is_trained) {
+            nnStatus.textContent = `Trained | Accuracy: ${(data.neural_network.accuracy * 100).toFixed(2)}%`;
+            nnBadge.textContent = 'Active';
+            nnBadge.className = 'badge-modern badge-success-modern';
+        } else {
+            nnStatus.textContent = 'Not trained';
+            nnBadge.textContent = 'Inactive';
+            nnBadge.className = 'badge-modern badge-warning-modern';
+        }
+    }
+    
+    // Update Portfolio Manager
+    if (data.portfolio_count !== undefined) {
+        document.getElementById('pmStatus').textContent = `${data.portfolio_count} portfolios`;
+    }
+    
+    // Update Warning System
+    if (data.warning_system) {
+        const wsStatus = document.getElementById('wsStatus');
+        wsStatus.textContent = `${data.warning_system.active_alerts || 0} active alerts`;
+    }
+    
+    // Update Market Status
+    if (data.exchanges) {
+        const marketsContainer = document.getElementById('marketsStatus');
+        marketsContainer.innerHTML = '';
+        
+        for (const [exchange, status] of Object.entries(data.exchanges)) {
+            const isOpen = status === 'Open';
+            marketsContainer.innerHTML += `
+                <div class="d-flex justify-content-between align-items-center mb-3 p-3" style="background: rgba(255,255,255,0.03); border-radius: 12px;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(${isOpen ? '16, 185, 129' : '239, 68, 68'}, 0.2); border-radius: 10px;">
+                            <i class="fas fa-globe" style="color: ${isOpen ? 'var(--success-color)' : 'var(--danger-color)'};"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">${exchange}</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Trading hours</div>
+                        </div>
+                    </div>
+                    <span class="badge-modern badge-${isOpen ? 'success' : 'danger'}-modern">${status}</span>
+                </div>
+            `;
+        }
+    }
+    
+    // Simulate resource usage (in a real app, get from server)
+    updateResourceMeters();
+}
+
+function updateResourceMeters() {
+    // Simulate resource usage
+    const cpuUsage = Math.random() * 40 + 10; // 10-50%
+    const memUsage = Math.random() * 30 + 40; // 40-70%
+    const diskUsage = Math.random() * 20 + 20; // 20-40%
+    
+    document.getElementById('cpuUsage').textContent = cpuUsage.toFixed(1) + '%';
+    document.getElementById('cpuBar').style.width = cpuUsage + '%';
+    
+    document.getElementById('memUsage').textContent = memUsage.toFixed(1) + '%';
+    document.getElementById('memBar').style.width = memUsage + '%';
+    
+    document.getElementById('diskUsage').textContent = diskUsage.toFixed(1) + '%';
+    document.getElementById('diskBar').style.width = diskUsage + '%';
+    
+    // Update colors based on usage
+    updateBarColor('cpuBar', cpuUsage);
+    updateBarColor('memBar', memUsage);
+    updateBarColor('diskBar', diskUsage);
+}
+
+function updateBarColor(barId, value) {
+    const bar = document.getElementById(barId);
+    if (value > 80) {
+        bar.style.background = 'linear-gradient(90deg, var(--danger-color), var(--warning-color))';
+    } else if (value > 60) {
+        bar.style.background = 'linear-gradient(90deg, var(--warning-color), var(--info-color))';
+    } else {
+        bar.style.background = 'linear-gradient(90deg, var(--primary-color), var(--secondary-color))';
+    }
+}
+
+async function refreshStatus() {
+    showLoading();
+    await loadSystemStatus();
+    hideLoading();
+    showNotification('System status refreshed', 'success');
+}
+
+function exportLogs() {
+    showNotification('Exporting logs...', 'info');
+    // Export logic here
+}
+
+function filterLogs(type) {
+    console.log('Filtering logs by:', type);
+    // Filter logic here
+}
+</script>
+{% endblock %}

@@ -1,0 +1,523 @@
+﻿{% extends "base.html" %}
+
+{% block title %}AI Analysis - Trading Helper{% endblock %}
+
+{% block content %}
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="page-title">
+        <div class="icon-wrapper">
+            <i class="fas fa-brain"></i>
+        </div>
+        <div>
+            <h1>AI Analysis</h1>
+            <p class="mb-0" style="color: #94a3b8; font-size: 0.875rem;">Neural network powered stock predictions</p>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-modern btn-primary-modern" onclick="runAnalysis()">
+            <i class="fas fa-magic"></i>
+            Run Analysis
+        </button>
+        <button class="btn btn-modern" style="background: rgba(255,255,255,0.1); color: white;" onclick="trainModel()">
+            <i class="fas fa-brain"></i>
+            Train Model
+        </button>
+    </div>
+</div>
+
+<!-- Model Status Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Model Status</div>
+                    <div class="stat-card-value" style="font-size: 1.25rem;" id="modelStatus">Not Trained</div>
+                    <div class="stat-card-change" style="background: rgba(16, 185, 129, 0.2); color: var(--success-color);" id="statusBadge">
+                        <i class="fas fa-check-circle"></i> Ready
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(124, 58, 237, 0.2); color: var(--secondary-color);">
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Accuracy</div>
+                    <div class="stat-card-value" id="modelAccuracy">0%</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-arrow-up"></i> Improving
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(16, 185, 129, 0.2); color: var(--success-color);">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Predictions Made</div>
+                    <div class="stat-card-value" id="predictionCount">0</div>
+                    <div class="stat-card-change" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                        <i class="fas fa-chart-line"></i> Today
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Last Training</div>
+                    <div class="stat-card-value" style="font-size: 1rem;" id="lastTraining">Never</div>
+                    <div class="stat-card-change" style="background: rgba(245, 158, 11, 0.2); color: var(--warning-color);">
+                        <i class="fas fa-clock"></i> Time
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(245, 158, 11, 0.2); color: var(--warning-color);">
+                    <i class="fas fa-history"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analysis Input Section -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-4">
+        <div class="stat-card">
+            <h5 class="mb-3">
+                <i class="fas fa-search me-2" style="color: var(--primary-color);"></i>
+                Stock Analysis
+            </h5>
+            <form id="analysisForm">
+                <div class="mb-3">
+                    <label class="form-label-modern">Stock Symbol</label>
+                    <input type="text" class="form-control-modern" id="analysisSymbol" placeholder="e.g., AAPL">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label-modern">Exchange</label>
+                    <select class="form-control-modern" id="analysisExchange">
+                        <option value="NASDAQ">NASDAQ</option>
+                        <option value="NSE">NSE</option>
+                        <option value="HKEX">HKEX</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label-modern">Analysis Period</label>
+                    <select class="form-control-modern" id="analysisPeriod">
+                        <option value="1d">1 Day</option>
+                        <option value="5d" selected>5 Days</option>
+                        <option value="1mo">1 Month</option>
+                        <option value="3mo">3 Months</option>
+                        <option value="6mo">6 Months</option>
+                        <option value="1y">1 Year</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-modern btn-primary-modern w-100" onclick="analyzeStock()">
+                    <i class="fas fa-magic"></i>
+                    Analyze Stock
+                </button>
+            </form>
+            
+            <div class="mt-4">
+                <h6 class="mb-2" style="font-size: 0.875rem;">Quick Actions</h6>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-sm btn-glass" onclick="loadSampleData()">
+                        <i class="fas fa-download"></i>
+                        Load Sample Data
+                    </button>
+                    <button class="btn btn-sm btn-glass" onclick="clearAnalysis()">
+                        <i class="fas fa-times"></i>
+                        Clear Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-8">
+        <div class="stat-card" style="height: 100%;">
+            <h5 class="mb-3">
+                <i class="fas fa-chart-line me-2" style="color: var(--success-color);"></i>
+                Price Prediction
+            </h5>
+            <canvas id="predictionChart" height="100"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Analysis Results -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-6">
+        <div class="stat-card">
+            <h5 class="mb-3">
+                <i class="fas fa-lightbulb me-2" style="color: var(--warning-color);"></i>
+                AI Recommendations
+            </h5>
+            <div id="recommendations">
+                <div class="empty-state">
+                    <i class="fas fa-robot"></i>
+                    <h5>No Recommendations Yet</h5>
+                    <p>Analyze a stock to get AI-powered insights</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-6">
+        <div class="stat-card">
+            <h5 class="mb-3">
+                <i class="fas fa-chart-bar me-2" style="color: var(--info-color);"></i>
+                Technical Indicators
+            </h5>
+            <div id="indicators">
+                <div class="empty-state">
+                    <i class="fas fa-chart-area"></i>
+                    <h5>No Indicator Data</h5>
+                    <p>Run analysis to view technical indicators</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Model Training Section -->
+<div class="row g-4">
+    <div class="col-12">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">
+                    <i class="fas fa-cogs me-2" style="color: var(--secondary-color);"></i>
+                    Model Training
+                </h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-glass" onclick="viewTrainingHistory()">
+                        <i class="fas fa-history"></i>
+                        View History
+                    </button>
+                    <button class="btn btn-sm btn-gradient" onclick="trainModel()">
+                        <i class="fas fa-play"></i>
+                        Start Training
+                    </button>
+                </div>
+            </div>
+            
+            <div id="trainingProgress" class="d-none">
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-size: 0.875rem; color: var(--text-secondary);">Training Progress</span>
+                        <span style="font-size: 0.875rem; font-weight: 600;" id="trainingPercent">0%</span>
+                    </div>
+                    <div class="progress-modern">
+                        <div class="progress-bar-modern" id="trainingBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div style="font-size: 0.875rem; color: var(--text-secondary);" id="trainingStatus">
+                    Initializing...
+                </div>
+            </div>
+            
+            <div id="trainingInfo">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Epochs</div>
+                            <div style="font-size: 1.25rem; font-weight: 600;" id="trainingEpochs">50</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Batch Size</div>
+                            <div style="font-size: 1.25rem; font-weight: 600;" id="trainingBatch">32</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Learning Rate</div>
+                            <div style="font-size: 1.25rem; font-weight: 600;" id="trainingLR">0.001</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Loss</div>
+                            <div style="font-size: 1.25rem; font-weight: 600;" id="trainingLoss">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let predictionChart = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeAnalysis();
+    loadModelStatus();
+});
+
+function initializeAnalysis() {
+    const ctx = document.getElementById('predictionChart');
+    if (ctx) {
+        predictionChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [
+                    {
+                        label: 'Actual Price',
+                        data: [],
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: false,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Predicted Price',
+                        data: [],
+                        borderColor: 'rgb(124, 58, 237)',
+                        backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                        tension: 0.4,
+                        fill: false,
+                        borderWidth: 2,
+                        borderDash: [5, 5]
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            color: '#94a3b8',
+                            usePointStyle: true,
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(30, 41, 59, 0.95)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    }
+                }
+            });
+    }
+}
+
+async function loadModelStatus() {
+    try {
+        const response = await fetch('/api/system/status');
+        if (response.ok) {
+            const data = await response.json();
+            updateModelStatus(data.neural_network);
+        }
+    } catch (error) {
+        console.error('Error loading model status:', error);
+    }
+}
+
+function updateModelStatus(modelData) {
+    if (!modelData) return;
+    
+    const statusEl = document.getElementById('modelStatus');
+    const accuracyEl = document.getElementById('modelAccuracy');
+    const trainingEl = document.getElementById('lastTraining');
+    
+    if (statusEl) {
+        statusEl.textContent = modelData.is_trained ? 'Trained' : 'Not Trained';
+    }
+    
+    if (accuracyEl && modelData.accuracy) {
+        accuracyEl.textContent = (modelData.accuracy * 100).toFixed(2) + '%';
+    }
+    
+    if (trainingEl && modelData.last_training) {
+        trainingEl.textContent = formatDate(modelData.last_training, 'datetime');
+    }
+}
+
+async function analyzeStock() {
+    const symbol = document.getElementById('analysisSymbol').value;
+    const exchange = document.getElementById('analysisExchange').value;
+    const period = document.getElementById('analysisPeriod').value;
+    
+    if (!symbol) {
+        showNotification('Please enter a stock symbol', 'warning');
+        return;
+    }
+    
+    try {
+        showLoading();
+        const response = await fetch(`/api/stock/analyze/${symbol}?exchange=${exchange}&period=${period}`);
+        if (response.ok) {
+            const data = await response.json();
+            displayAnalysisResults(data);
+            showNotification('Analysis completed successfully', 'success');
+        } else {
+            throw new Error('Failed to analyze stock');
+        }
+    } catch (error) {
+        console.error('Error analyzing stock:', error);
+        showNotification('Failed to analyze stock', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+function displayAnalysisResults(data) {
+    // Update chart
+    if (predictionChart && data.prices) {
+        predictionChart.data.labels = data.dates || [];
+        predictionChart.data.datasets[0].data = data.prices;
+        predictionChart.data.datasets[1].data = data.predictions || [];
+        predictionChart.update();
+    }
+    
+    // Display recommendations
+    const recsContainer = document.getElementById('recommendations');
+    if (data.recommendations && data.recommendations.length > 0) {
+        recsContainer.innerHTML = data.recommendations.map(rec => `
+            <div class="alert-modern alert-info-modern mb-2">
+                <i class="fas fa-info-circle"></i>
+                <span>${rec}</span>
+            </div>
+        `).join('');
+    }
+    
+    // Display indicators
+    const indicatorsContainer = document.getElementById('indicators');
+    if (data.indicators) {
+        indicatorsContainer.innerHTML = Object.entries(data.indicators).map(([key, value]) => `
+            <div class="d-flex justify-content-between align-items-center mb-2" style="padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                <span style="font-weight: 500;">${key}</span>
+                <span style="color: var(--text-secondary);">${value}</span>
+            </div>
+        `).join('');
+    }
+}
+
+async function trainModel() {
+    try {
+        showLoading();
+        document.getElementById('trainingProgress').classList.remove('d-none');
+        
+        const response = await fetch('/api/model/train', { method: 'POST' });
+        if (response.ok) {
+            showNotification('Model training started', 'success');
+            simulateTrainingProgress();
+        } else {
+            throw new Error('Failed to start training');
+        }
+    } catch (error) {
+        console.error('Error training model:', error);
+        showNotification('Failed to start model training', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+function simulateTrainingProgress() {
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.random() * 10;
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            document.getElementById('trainingStatus').textContent = 'Training complete!';
+            setTimeout(() => {
+                document.getElementById('trainingProgress').classList.add('d-none');
+                loadModelStatus();
+            }, 2000);
+        }
+        document.getElementById('trainingBar').style.width = progress + '%';
+        document.getElementById('trainingPercent').textContent = Math.round(progress) + '%';
+        document.getElementById('trainingStatus').textContent = `Training in progress... Epoch ${Math.floor(progress / 2)}/50`;
+    }, 500);
+}
+
+function runAnalysis() {
+    analyzeStock();
+}
+
+function loadSampleData() {
+    document.getElementById('analysisSymbol').value = 'AAPL';
+    showNotification('Sample data loaded', 'info');
+}
+
+function clearAnalysis() {
+    document.getElementById('analysisSymbol').value = '';
+    if (predictionChart) {
+        predictionChart.data.labels = [];
+        predictionChart.data.datasets[0].data = [];
+        predictionChart.data.datasets[1].data = [];
+        predictionChart.update();
+    }
+    document.getElementById('recommendations').innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-robot"></i>
+            <h5>No Recommendations Yet</h5>
+            <p>Analyze a stock to get AI-powered insights</p>
+        </div>
+    `;
+    document.getElementById('indicators').innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-chart-area"></i>
+            <h5>No Indicator Data</h5>
+            <p>Run analysis to view technical indicators</p>
+        </div>
+    `;
+    showNotification('Analysis cleared', 'info');
+}
+
+function viewTrainingHistory() {
+    showNotification('Training history feature coming soon', 'info');
+}
+</script>
+{% endblock %}

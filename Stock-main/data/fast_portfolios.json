@@ -1,0 +1,56 @@
+{
+  "demo": {
+    "positions": [
+      {
+        "symbol": "AAPL",
+        "exchange": "NASDAQ",
+        "quantity": 100,
+        "avg_cost": 150.0,
+        "added_at": "2025-10-14T16:49:11.663323",
+        "updated_at": "2025-10-14T16:49:11.663323"
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "quantity": 50,
+        "avg_cost": 280.0,
+        "added_at": "2025-10-14T16:49:11.664324",
+        "updated_at": "2025-10-14T16:49:11.664324"
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "quantity": 25,
+        "avg_cost": 2500.0,
+        "added_at": "2025-10-14T16:49:11.665327",
+        "updated_at": "2025-10-14T16:49:11.665327"
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "quantity": 30,
+        "avg_cost": 200.0,
+        "added_at": "2025-10-14T16:49:11.665327",
+        "updated_at": "2025-10-14T16:49:11.665327"
+      },
+      {
+        "symbol": "RELIANCE",
+        "exchange": "NSE",
+        "quantity": 200,
+        "avg_cost": 2400.0,
+        "added_at": "2025-10-14T16:49:11.666326",
+        "updated_at": "2025-10-14T16:49:11.666326"
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "quantity": 10,
+        "avg_cost": 500.0,
+        "added_at": "2025-10-14T22:09:09.568830",
+        "updated_at": "2025-10-14T22:09:09.568830"
+      }
+    ],
+    "created_at": "2025-10-14T16:49:11.663323",
+    "updated_at": "2025-10-14T22:09:09.568830"
+  }
+}

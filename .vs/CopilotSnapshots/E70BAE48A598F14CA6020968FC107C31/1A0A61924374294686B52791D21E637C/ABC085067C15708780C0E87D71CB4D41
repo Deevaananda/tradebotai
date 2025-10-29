@@ -1,0 +1,307 @@
+﻿{% extends "base.html" %}
+{% block title %}Dashboard - Trading Helper{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-home me-2 text-primary"></i>Trading Dashboard
+            <small class="text-muted">Real-time market analysis and portfolio monitoring</small>
+        </h1>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">Neural Network</div>
+                        <div class="h4 mb-0" id="nnStatus">Loading...</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-brain fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">Active Alerts</div>
+                        <div class="h4 mb-0" id="alertCount">--</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-exclamation-triangle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-warning text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">Portfolios</div>
+                        <div class="h4 mb-0" id="portfolioCount">--</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-wallet fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">Market Status</div>
+                        <div class="h6 mb-0" id="marketStatus">Loading...</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-8 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>Portfolio Overview
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button type="button" class="btn btn-outline-primary" onclick="refreshPortfolio()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <a href="{{ url_for('portfolio') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-external-link-alt"></i> Manage
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="portfolioContent">
+                    <div class="text-center p-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading portfolio data...</span>
+                        </div>
+                        <p class="text-muted mt-2">Loading portfolio data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-bell me-2"></i>Recent Alerts
+                </h5>
+                <a href="{{ url_for('alerts') }}" class="btn btn-sm btn-outline-primary">
+                    View All
+                </a>
+            </div>
+            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                <div id="recentAlerts">
+                    <div class="text-center p-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading alerts...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-search-dollar me-2"></i>Market Opportunities
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button type="button" class="btn btn-outline-success btn-sm" onclick="refreshOpportunities()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <a href="{{ url_for('scanner') }}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-external-link-alt"></i> Scanner
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="opportunities">
+                    <div class="text-center p-3">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Scanning markets...</span>
+                        </div>
+                        <p class="text-muted mt-2">Scanning for opportunities...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>System Performance
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="text-muted small">Model Accuracy</div>
+                        <div class="h4 text-primary" id="modelAccuracy">--</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted small">Predictions Today</div>
+                        <div class="h4 text-info" id="predictionsToday">--</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted small">Uptime</div>
+                        <div class="h4 text-success" id="systemUptime">--</div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-6">
+                        <button class="btn btn-primary btn-sm w-100" onclick="trainModel()">
+                            <i class="fas fa-play"></i> Train Model
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <a href="{{ url_for('system_status') }}" class="btn btn-outline-secondary btn-sm w-100">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-rocket me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-2 col-6 mb-3">
+                        <a href="{{ url_for('portfolio') }}" class="btn btn-outline-primary btn-lg w-100 h-100 d-flex flex-column justify-content-center">
+                            <i class="fas fa-plus-circle fa-2x mb-2"></i>
+                            <small>Add Position</small>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <button class="btn btn-outline-success btn-lg w-100 h-100 d-flex flex-column justify-content-center" onclick="analyzeStock()">
+                            <i class="fas fa-search fa-2x mb-2"></i>
+                            <small>Analyze Stock</small>
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <a href="{{ url_for('scanner') }}" class="btn btn-outline-info btn-lg w-100 h-100 d-flex flex-column justify-content-center">
+                            <i class="fas fa-radar-alt fa-2x mb-2"></i>
+                            <small>Scan Markets</small>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <button class="btn btn-outline-warning btn-lg w-100 h-100 d-flex flex-column justify-content-center" onclick="toggleAlerts()">
+                            <i class="fas fa-bell fa-2x mb-2"></i>
+                            <small>Toggle Alerts</small>
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <a href="{{ url_for('analysis') }}" class="btn btn-outline-dark btn-lg w-100 h-100 d-flex flex-column justify-content-center">
+                            <i class="fas fa-brain fa-2x mb-2"></i>
+                            <small>AI Analysis</small>
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <button class="btn btn-outline-secondary btn-lg w-100 h-100 d-flex flex-column justify-content-center" onclick="exportData()">
+                            <i class="fas fa-download fa-2x mb-2"></i>
+                            <small>Export Data</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="stockAnalysisModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Quick Stock Analysis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="stockAnalysisForm">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <label for="stockSymbol" class="form-label">Stock Symbol</label>
+                            <input type="text" class="form-control" id="stockSymbol" placeholder="e.g., AAPL, MSFT">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="stockExchange" class="form-label">Exchange</label>
+                            <select class="form-select" id="stockExchange">
+                                <option value="NASDAQ">NASDAQ</option>
+                                <option value="NSE">NSE</option>
+                                <option value="HKEX">HKEX</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+                <div id="analysisResults" class="mt-3"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="performStockAnalysis()">Analyze</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Direct fix for neural network status
+    async function updateNeuralNetworkStatus() {
+        try {
+            const response = await fetch('/api/system/status');
+            if (response.ok) {
+                const status = await response.json();
+                const nnStatus = document.getElementById('nnStatus');
+                if (nnStatus && status.neural_network) {
+                    nnStatus.textContent = status.neural_network.is_trained ? 'Trained' : 'Not Trained';
+                    console.log('Neural network status updated:', status.neural_network.is_trained);
+                }
+            }
+        } catch (error) {
+            console.error('Failed to update neural network status:', error);
+        }
+    }
+    
+    // Update immediately
+    updateNeuralNetworkStatus();
+    
+    // Update every 10 seconds
+    setInterval(updateNeuralNetworkStatus, 10000);
+    
+    // Also initialize the dashboard
+    window.dashboard = new Dashboard();
+});
+</script>
+{% endblock %}

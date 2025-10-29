@@ -1,0 +1,401 @@
+﻿{% extends "base.html" %}
+{% block title %}System Status - Trading Helper{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>
+                <i class="fas fa-cogs me-2 text-secondary"></i>System Status & Configuration
+            </h1>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="refreshSystemStatus()">
+                    <i class="fas fa-sync-alt"></i> Refresh Status
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">System Status</div>
+                        <div class="h4 mb-0">Operational</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">API Version</div>
+                        <div class="h4 mb-0">v1.0.0</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-code-branch fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-warning text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">Uptime</div>
+                        <div class="h4 mb-0" id="systemUptime">--</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-uppercase text-white-50 fw-bold small">Active Connections</div>
+                        <div class="h4 mb-0" id="activeConnections">1</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-puzzle-piece me-2"></i>System Components
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row" id="componentStatus">
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="status-indicator me-3">
+                                <i class="fas fa-circle text-success" id="apiStatus"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">API Server</div>
+                                <small class="text-muted">Flask REST API</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="status-indicator me-3">
+                                <i class="fas fa-circle text-success" id="websocketStatus"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">WebSocket</div>
+                                <small class="text-muted">Real-time communication</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="status-indicator me-3">
+                                <i class="fas fa-circle" id="neuralNetworkStatus"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Neural Network</div>
+                                <small class="text-muted" id="neuralNetworkText">Not trained</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="status-indicator me-3">
+                                <i class="fas fa-circle" id="warningSystemStatus"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Warning System</div>
+                                <small class="text-muted" id="warningSystemText">Disabled</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="status-indicator me-3">
+                                <i class="fas fa-circle text-success"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Data Fetcher</div>
+                                <small class="text-muted">Market data retrieval</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="status-indicator me-3">
+                                <i class="fas fa-circle text-success"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Portfolio Manager</div>
+                                <small class="text-muted">Position tracking</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-building me-2"></i>Exchange Status
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row" id="exchangeStatus">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-sliders-h me-2"></i>Trading Configuration
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr>
+                                <td><strong>RSI Period:</strong></td>
+                                <td>14</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MACD Fast:</strong></td>
+                                <td>12</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MACD Slow:</strong></td>
+                                <td>26</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SMA Short:</strong></td>
+                                <td>20</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SMA Long:</strong></td>
+                                <td>50</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Good Trade Threshold:</strong></td>
+                                <td>70%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bad Trade Threshold:</strong></td>
+                                <td>30%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-brain me-2"></i>Neural Network Configuration
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr>
+                                <td><strong>Epochs:</strong></td>
+                                <td>100</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Batch Size:</strong></td>
+                                <td>32</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Learning Rate:</strong></td>
+                                <td>0.001</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Validation Split:</strong></td>
+                                <td>20%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Model Architecture:</strong></td>
+                                <td>Dense Neural Network</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Activation:</strong></td>
+                                <td>ReLU + Softmax</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Optimizer:</strong></td>
+                                <td>Adam</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-file-alt me-2"></i>System Logs
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button type="button" class="btn btn-outline-primary" onclick="refreshLogs()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="clearLogs()">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="logViewer" class="bg-dark text-light p-3" style="height: 300px; overflow-y: auto; font-family: monospace; font-size: 0.875rem;">
+                    <div class="text-muted">Loading system logs...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+// System Status JavaScript
+function refreshSystemStatus() {
+    tradingHelper.showLoading('componentStatus');
+    loadSystemStatus();
+}
+function loadSystemStatus() {
+    tradingHelper.apiCall('/system/status')
+        .then(status => {
+            updateComponentStatus(status);
+            updateExchangeStatus(status.exchanges);
+        })
+        .catch(error => {
+            console.error('Failed to load system status:', error);
+            tradingHelper.showToast('Failed to load system status', 'error');
+        });
+}
+function updateComponentStatus(status) {
+    // Update neural network status
+    const nnStatus = document.getElementById('neuralNetworkStatus');
+    const nnText = document.getElementById('neuralNetworkText');
+    if (nnStatus && nnText) {
+        if (status.neural_network?.is_trained) {
+            nnStatus.className = 'fas fa-circle text-success';
+            nnText.textContent = 'Trained and ready';
+        } else {
+            nnStatus.className = 'fas fa-circle text-warning';
+            nnText.textContent = 'Not trained';
+        }
+    }
+    // Update warning system status
+    const wsStatus = document.getElementById('warningSystemStatus');
+    const wsText = document.getElementById('warningSystemText');
+    if (wsStatus && wsText) {
+        if (status.warning_system?.is_enabled) {
+            wsStatus.className = 'fas fa-circle text-success';
+            wsText.textContent = status.warning_system.is_running ? 'Running' : 'Enabled';
+        } else {
+            wsStatus.className = 'fas fa-circle text-danger';
+            wsText.textContent = 'Disabled';
+        }
+    }
+}
+function updateExchangeStatus(exchanges) {
+    const container = document.getElementById('exchangeStatus');
+    if (!container || !exchanges) return;
+    container.innerHTML = '';
+    Object.entries(exchanges).forEach(([exchange, status]) => {
+        const statusClass = status === 'Open' ? 'text-success' : status === 'Closed' ? 'text-warning' : 'text-danger';
+        const statusIcon = status === 'Open' ? 'fa-check-circle' : status === 'Closed' ? 'fa-clock' : 'fa-times-circle';
+        const div = document.createElement('div');
+        div.className = 'col-md-4 mb-3';
+        div.innerHTML = `
+            <div class="d-flex align-items-center">
+                <div class="status-indicator me-3">
+                    <i class="fas ${statusIcon} ${statusClass}"></i>
+                </div>
+                <div>
+                    <div class="fw-bold">${exchange}</div>
+                    <small class="text-muted">${status}</small>
+                </div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+function refreshLogs() {
+    const logViewer = document.getElementById('logViewer');
+    if (logViewer) {
+        logViewer.innerHTML = '<div class="text-muted">Refreshing logs...</div>';
+        // In a real implementation, you would fetch logs from the server
+        setTimeout(() => {
+            logViewer.innerHTML = `
+                <div>[${new Date().toISOString()}] INFO - System status check completed</div>
+                <div>[${new Date().toISOString()}] INFO - Neural network status: Ready</div>
+                <div>[${new Date().toISOString()}] INFO - WebSocket connections: Active</div>
+                <div>[${new Date().toISOString()}] INFO - Portfolio manager: Operational</div>
+            `;
+        }, 1000);
+    }
+}
+function clearLogs() {
+    const logViewer = document.getElementById('logViewer');
+    if (logViewer) {
+        logViewer.innerHTML = '<div class="text-muted">Logs cleared</div>';
+    }
+    tradingHelper.showToast('System logs cleared', 'info');
+}
+// Load initial data
+document.addEventListener('DOMContentLoaded', function() {
+    loadSystemStatus();
+    // Update uptime
+    const startTime = Date.now();
+    setInterval(() => {
+        const uptime = Math.floor((Date.now() - startTime) / 1000);
+        const hours = Math.floor(uptime / 3600);
+        const minutes = Math.floor((uptime % 3600) / 60);
+        const seconds = uptime % 60;
+        const uptimeElement = document.getElementById('systemUptime');
+        if (uptimeElement) {
+            uptimeElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+    }, 1000);
+    // Simulate logs
+    refreshLogs();
+});
+</script>
+{% endblock %}

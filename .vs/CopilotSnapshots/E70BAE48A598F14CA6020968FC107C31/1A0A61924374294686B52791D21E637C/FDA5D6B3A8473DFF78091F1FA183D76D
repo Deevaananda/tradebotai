@@ -1,0 +1,493 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Dashboard - Trading Helper{% endblock %}
+
+{% block content %}
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="page-title">
+        <div class="icon-wrapper">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div>
+            <h1>Dashboard</h1>
+            <p class="mb-0" style="color: #94a3b8; font-size: 0.875rem;">
+                <span id="timestamp">--</span>
+            </p>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-modern btn-primary-modern" onclick="refreshDashboard()">
+            <i class="fas fa-sync-alt"></i>
+            Refresh
+        </button>
+        <button class="btn btn-modern" style="background: rgba(255,255,255,0.1); color: white;" data-bs-toggle="modal" data-bs-target="#quickAnalysisModal">
+            <i class="fas fa-bolt"></i>
+            Quick Analysis
+        </button>
+    </div>
+</div>
+
+<!-- Stats Grid -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Total Portfolio Value</div>
+                    <div class="stat-card-value" id="portfolioValue">$0</div>
+                    <div class="stat-card-change positive" id="portfolioChange">
+                        <i class="fas fa-arrow-up"></i> 0%
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(16, 185, 129, 0.2); color: var(--success-color);">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Active Positions</div>
+                    <div class="stat-card-value" id="activePositions">0</div>
+                    <div class="stat-card-change" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                        <i class="fas fa-chart-line"></i> Tracking
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Today's P&L</div>
+                    <div class="stat-card-value" id="todayPnL">$0</div>
+                    <div class="stat-card-change positive" id="pnlChange">
+                        <i class="fas fa-arrow-up"></i> 0%
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(124, 58, 237, 0.2); color: var(--secondary-color);">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-label">Active Alerts</div>
+                    <div class="stat-card-value" id="activeAlerts">0</div>
+                    <div class="stat-card-change" style="background: rgba(245, 158, 11, 0.2); color: var(--warning-color);">
+                        <i class="fas fa-bell"></i> Monitoring
+                    </div>
+                </div>
+                <div class="stat-card-icon" style="background: rgba(245, 158, 11, 0.2); color: var(--warning-color);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-8">
+        <div class="stat-card" style="padding: 1.5rem;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2" style="color: var(--primary-color);"></i>
+                    Portfolio Performance
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="updateChart('1D')">1D</button>
+                    <button class="btn btn-sm active" style="background: var(--primary-color); color: white; border: none;" onclick="updateChart('1W')">1W</button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="updateChart('1M')">1M</button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="updateChart('3M')">3M</button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="updateChart('1Y')">1Y</button>
+                </div>
+            </div>
+            <canvas id="portfolioChart" height="80"></canvas>
+        </div>
+    </div>
+    
+    <div class="col-xl-4">
+        <div class="stat-card" style="padding: 1.5rem; height: 100%;">
+            <h5 class="mb-3">
+                <i class="fas fa-brain me-2" style="color: var(--secondary-color);"></i>
+                AI Model Status
+            </h5>
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span style="color: #94a3b8; font-size: 0.875rem;">Model State</span>
+                    <span class="badge" style="background: var(--success-color);" id="modelStatus">Trained</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span style="color: #94a3b8; font-size: 0.875rem;">Accuracy</span>
+                    <span style="font-weight: 600;" id="modelAccuracy">0%</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span style="color: #94a3b8; font-size: 0.875rem;">Last Training</span>
+                    <span style="font-size: 0.875rem;" id="lastTraining">Never</span>
+                </div>
+            </div>
+            
+            <div class="mb-3 mt-4">
+                <h6 class="mb-2" style="font-size: 0.875rem;">Quick Actions</h6>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-sm btn-modern btn-primary-modern" onclick="trainModel()">
+                        <i class="fas fa-brain"></i>
+                        Train Model
+                    </button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="runPredictions()">
+                        <i class="fas fa-magic"></i>
+                        Run Predictions
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h6 class="mb-2" style="font-size: 0.875rem;">Market Status</h6>
+                <div id="marketStatus">
+                    <div class="d-flex justify-content-between align-items-center mb-2" style="padding: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                        <span style="font-size: 0.875rem;">NASDAQ</span>
+                        <span class="badge" style="background: var(--success-color); font-size: 0.75rem;">Open</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity and Top Movers -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-6">
+        <div class="stat-card" style="padding: 1.5rem;">
+            <h5 class="mb-3">
+                <i class="fas fa-history me-2" style="color: var(--primary-color);"></i>
+                Recent Activity
+            </h5>
+            <div id="recentActivity">
+                <div class="text-center py-4" style="color: #64748b;">
+                    <i class="fas fa-clock fa-2x mb-2"></i>
+                    <p class="mb-0">No recent activity</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-6">
+        <div class="stat-card" style="padding: 1.5rem;">
+            <h5 class="mb-3">
+                <i class="fas fa-fire me-2" style="color: var(--danger-color);"></i>
+                Top Movers
+            </h5>
+            <div id="topMovers">
+                <div class="text-center py-4" style="color: #64748b;">
+                    <i class="fas fa-chart-line fa-2x mb-2"></i>
+                    <p class="mb-0">Loading market data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Analysis Modal -->
+<div class="modal fade" id="quickAnalysisModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <h5 class="modal-title">
+                    <i class="fas fa-bolt me-2" style="color: var(--warning-color);"></i>
+                    Quick Stock Analysis
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="quickAnalysisForm">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label">Stock Symbol</label>
+                            <input type="text" class="form-control" id="stockSymbol" placeholder="e.g., AAPL, MSFT, GOOGL" 
+                                   style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Exchange</label>
+                            <select class="form-select" id="stockExchange" 
+                                    style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                                <option value="NASDAQ">NASDAQ</option>
+                                <option value="NSE">NSE</option>
+                                <option value="HKEX">HKEX</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+                <div id="analysisResults" class="mt-4"></div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <button type="button" class="btn" style="background: rgba(255,255,255,0.1); color: white;" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-modern btn-primary-modern" onclick="performQuickAnalysis()">
+                    <i class="fas fa-search"></i>
+                    Analyze
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script>
+// Dashboard functionality
+let portfolioChart = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeDashboard();
+    loadDashboardData();
+    
+    // Refresh data every 30 seconds
+    setInterval(loadDashboardData, 30000);
+});
+
+function initializeDashboard() {
+    const ctx = document.getElementById('portfolioChart');
+    if (ctx) {
+        portfolioChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Portfolio Value',
+                    data: [],
+                    borderColor: 'rgb(37, 99, 235)',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(30, 41, 59, 0.95)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        });
+    }
+}
+
+async function loadDashboardData() {
+    try {
+        showLoading();
+        
+        // Load system status
+        const response = await fetch('/api/system/status');
+        if (response.ok) {
+            const data = await response.json();
+            updateDashboardUI(data);
+        }
+        
+        // Load portfolio data
+        const portfolioResponse = await fetch('/api/portfolio/summary');
+        if (portfolioResponse.ok) {
+            const portfolioData = await portfolioResponse.json();
+            updatePortfolioStats(portfolioData);
+        }
+        
+    } catch (error) {
+        console.error('Error loading dashboard data:', error);
+        showAlertBanner('Failed to load dashboard data', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+function updateDashboardUI(data) {
+    // Update AI model status
+    if (data.neural_network) {
+        const modelStatus = document.getElementById('modelStatus');
+        const modelAccuracy = document.getElementById('modelAccuracy');
+        
+        if (modelStatus) {
+            modelStatus.textContent = data.neural_network.is_trained ? 'Trained' : 'Not Trained';
+            modelStatus.style.background = data.neural_network.is_trained ? 'var(--success-color)' : 'var(--danger-color)';
+        }
+        
+        if (modelAccuracy && data.neural_network.accuracy) {
+            modelAccuracy.textContent = (data.neural_network.accuracy * 100).toFixed(2) + '%';
+        }
+    }
+    
+    // Update market status
+    if (data.exchanges) {
+        const marketStatus = document.getElementById('marketStatus');
+        marketStatus.innerHTML = '';
+        
+        for (const [exchange, status] of Object.entries(data.exchanges)) {
+            const isOpen = status === 'Open';
+            marketStatus.innerHTML += `
+                <div class="d-flex justify-content-between align-items-center mb-2" style="padding: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <span style="font-size: 0.875rem;">${exchange}</span>
+                    <span class="badge" style="background: ${isOpen ? 'var(--success-color)' : 'var(--danger-color)'}; font-size: 0.75rem;">${status}</span>
+                </div>
+            `;
+        }
+    }
+    
+    // Update active alerts
+    if (data.warning_system && data.warning_system.active_alerts) {
+        document.getElementById('activeAlerts').textContent = data.warning_system.active_alerts;
+    }
+}
+
+function updatePortfolioStats(data) {
+    if (data.total_value !== undefined) {
+        document.getElementById('portfolioValue').textContent = '$' + data.total_value.toLocaleString();
+    }
+    
+    if (data.position_count !== undefined) {
+        document.getElementById('activePositions').textContent = data.position_count;
+    }
+    
+    if (data.today_pnl !== undefined) {
+        const pnlEl = document.getElementById('todayPnL');
+        const changeEl = document.getElementById('pnlChange');
+        
+        pnlEl.textContent = '$' + Math.abs(data.today_pnl).toLocaleString();
+        
+        if (data.today_pnl >= 0) {
+            changeEl.classList.add('positive');
+            changeEl.classList.remove('negative');
+            changeEl.innerHTML = `<i class="fas fa-arrow-up"></i> ${data.today_pnl_percent || 0}%`;
+        } else {
+            changeEl.classList.add('negative');
+            changeEl.classList.remove('positive');
+            changeEl.innerHTML = `<i class="fas fa-arrow-down"></i> ${Math.abs(data.today_pnl_percent || 0)}%`;
+        }
+    }
+}
+
+function refreshDashboard() {
+    loadDashboardData();
+    showAlertBanner('Dashboard refreshed', 'success');
+}
+
+function updateChart(period) {
+    // Update chart based on selected period
+    console.log('Updating chart for period:', period);
+}
+
+async function trainModel() {
+    try {
+        showLoading();
+        const response = await fetch('/api/model/train', { method: 'POST' });
+        if (response.ok) {
+            showAlertBanner('Model training started in background', 'success');
+        } else {
+            throw new Error('Failed to start training');
+        }
+    } catch (error) {
+        console.error('Error training model:', error);
+        showAlertBanner('Failed to start model training', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function runPredictions() {
+    try {
+        showLoading();
+        const response = await fetch('/api/model/predict', { method: 'POST' });
+        if (response.ok) {
+            showAlertBanner('Predictions generated successfully', 'success');
+            loadDashboardData();
+        } else {
+            throw new Error('Failed to generate predictions');
+        }
+    } catch (error) {
+        console.error('Error running predictions:', error);
+        showAlertBanner('Failed to run predictions', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function performQuickAnalysis() {
+    const symbol = document.getElementById('stockSymbol').value;
+    const exchange = document.getElementById('stockExchange').value;
+    
+    if (!symbol) {
+        showAlertBanner('Please enter a stock symbol', 'warning');
+        return;
+    }
+    
+    try {
+        showLoading();
+        const response = await fetch(`/api/stock/analyze/${symbol}?exchange=${exchange}`);
+        if (response.ok) {
+            const data = await response.json();
+            displayAnalysisResults(data);
+        } else {
+            throw new Error('Failed to analyze stock');
+        }
+    } catch (error) {
+        console.error('Error analyzing stock:', error);
+        showAlertBanner('Failed to analyze stock', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+function displayAnalysisResults(data) {
+    const resultsDiv = document.getElementById('analysisResults');
+    resultsDiv.innerHTML = `
+        <div class="alert" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #10b981;">
+            <h6>Analysis Complete</h6>
+            <p class="mb-0">Stock analysis data loaded successfully. Check the AI Analysis page for detailed insights.</p>
+        </div>
+    `;
+}
+</script>
+{% endblock %}

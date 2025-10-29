@@ -1,0 +1,520 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Market Scanner - Trading Helper{% endblock %}
+
+{% block content %}
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="page-title">
+        <div class="icon-wrapper">
+            <i class="fas fa-search"></i>
+        </div>
+        <div>
+            <h1>Market Scanner</h1>
+            <p class="mb-0" style="color: #94a3b8; font-size: 0.875rem;">Discover trading opportunities</p>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-modern btn-primary-modern" onclick="scanMarkets()">
+            <i class="fas fa-play"></i>
+            Start Scan
+        </button>
+        <button class="btn btn-modern" style="background: rgba(255,255,255,0.1); color: white;" onclick="stopScan()">
+            <i class="fas fa-stop"></i>
+            Stop
+        </button>
+        <button class="btn btn-modern" style="background: rgba(255,255,255,0.1); color: white;" onclick="exportResults()">
+            <i class="fas fa-download"></i>
+            Export
+        </button>
+    </div>
+</div>
+
+<!-- Scanner Controls -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3">
+        <div class="stat-card">
+            <h5 class="mb-3">
+                <i class="fas fa-filter me-2" style="color: var(--primary-color);"></i>
+                Scan Filters
+            </h5>
+            
+            <div class="mb-3">
+                <label class="form-label-modern">Market</label>
+                <select class="form-control-modern" id="scanMarket">
+                    <option value="all">All Markets</option>
+                    <option value="NASDAQ">NASDAQ</option>
+                    <option value="NSE">NSE</option>
+                    <option value="HKEX">HKEX</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label-modern">Scan Type</label>
+                <select class="form-control-modern" id="scanType">
+                    <option value="momentum">Momentum</option>
+                    <option value="breakout">Breakout</option>
+                    <option value="value">Value</option>
+                    <option value="volume">Volume Surge</option>
+                    <option value="ai">AI Signals</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label-modern">Price Range</label>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <input type="number" class="form-control-modern" id="priceMin" placeholder="Min" min="0">
+                    </div>
+                    <div class="col-6">
+                        <input type="number" class="form-control-modern" id="priceMax" placeholder="Max" min="0">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label-modern">Volume Filter</label>
+                <select class="form-control-modern" id="volumeFilter">
+                    <option value="any">Any Volume</option>
+                    <option value="high">High Volume</option>
+                    <option value="unusual">Unusual Volume</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label-modern">Time Frame</label>
+                <select class="form-control-modern" id="timeFrame">
+                    <option value="1d">Intraday</option>
+                    <option value="5d">5 Days</option>
+                    <option value="1mo">1 Month</option>
+                    <option value="3mo">3 Months</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-modern btn-primary-modern w-100" onclick="applyScanFilters()">
+                <i class="fas fa-check"></i>
+                Apply Filters
+            </button>
+            
+            <button class="btn btn-modern btn-glass w-100 mt-2" onclick="resetFilters()">
+                <i class="fas fa-undo"></i>
+                Reset
+            </button>
+        </div>
+    </div>
+    
+    <div class="col-xl-9">
+        <!-- Scanner Stats -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-label">Stocks Scanned</div>
+                    <div class="stat-card-value" id="stocksScanned">0</div>
+                    <div class="stat-card-change" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                        <i class="fas fa-chart-line"></i> Total
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-label">Opportunities</div>
+                    <div class="stat-card-value" id="opportunitiesFound">0</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-star"></i> Found
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-label">Scan Status</div>
+                    <div class="stat-card-value" style="font-size: 1.25rem;" id="scanStatus">Idle</div>
+                    <div class="stat-card-change" style="background: rgba(100, 116, 139, 0.2); color: #64748b;">
+                        <i class="fas fa-circle"></i> Ready
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-label">Last Scan</div>
+                    <div class="stat-card-value" style="font-size: 1rem;" id="lastScan">Never</div>
+                    <div class="stat-card-change" style="background: rgba(245, 158, 11, 0.2); color: var(--warning-color);">
+                        <i class="fas fa-clock"></i> Time
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scan Progress -->
+        <div class="stat-card mb-4 d-none" id="scanProgress">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span style="font-weight: 600;">Scanning in Progress...</span>
+                <span style="font-weight: 600;" id="scanPercent">0%</span>
+            </div>
+            <div class="progress-modern">
+                <div class="progress-bar-modern" id="scanBar" style="width: 0%"></div>
+            </div>
+            <div class="mt-2" style="font-size: 0.875rem; color: var(--text-secondary);" id="scanProgressText">
+                Initializing scan...
+            </div>
+        </div>
+        
+        <!-- Results -->
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">
+                    <i class="fas fa-list-ul me-2" style="color: var(--success-color);"></i>
+                    Scan Results
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-sm active" style="background: var(--primary-color); color: white; border: none;" onclick="sortResults('score')">
+                        <i class="fas fa-star"></i> Score
+                    </button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="sortResults('volume')">
+                        <i class="fas fa-chart-bar"></i> Volume
+                    </button>
+                    <button class="btn btn-sm" style="background: rgba(255,255,255,0.1); color: white; border: none;" onclick="sortResults('price')">
+                        <i class="fas fa-dollar-sign"></i> Price
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scanResults">
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h5>No Results Yet</h5>
+                    <p>Configure filters and start scanning to discover opportunities</p>
+                    <button class="btn btn-modern btn-primary-modern mt-3" onclick="scanMarkets()">
+                        <i class="fas fa-play"></i>
+                        Start Scanning
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Detail Modal -->
+<div class="modal fade" id="stockDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content" style="background: var(--card-bg); border: 1px solid var(--border-color);">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+                <h5 class="modal-title">
+                    <i class="fas fa-chart-line me-2" style="color: var(--primary-color);"></i>
+                    <span id="modalStockSymbol">AAPL</span> - Stock Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <canvas id="stockDetailChart" height="80"></canvas>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="mb-3">Key Metrics</h6>
+                        <div id="stockMetrics">
+                            <!-- Metrics will be populated here -->
+                        </div>
+                        
+                        <h6 class="mb-3 mt-4">AI Signals</h6>
+                        <div id="aiSignals">
+                            <!-- AI signals will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid var(--border-color);">
+                <button type="button" class="btn btn-modern" style="background: rgba(255,255,255,0.1); color: white;" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-modern" style="background: rgba(124, 58, 237, 0.2); color: var(--secondary-color);" onclick="addToWatchlist()">
+                    <i class="fas fa-eye"></i>
+                    Add to Watchlist
+                </button>
+                <button type="button" class="btn btn-modern btn-primary-modern" onclick="addToPortfolio()">
+                    <i class="fas fa-plus"></i>
+                    Add to Portfolio
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+<script>
+let stockDetailChart = null;
+let scanInterval = null;
+let scanResults = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeScanner();
+    loadSavedFilters();
+});
+
+function initializeScanner() {
+    const ctx = document.getElementById('stockDetailChart');
+    if (ctx) {
+        stockDetailChart = new Chart(ctx, {
+            type: 'candlestick',
+            data: {
+                datasets: [{
+                    label: 'Stock Price',
+                    data: []
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(30, 41, 59, 0.95)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1'
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    }
+}
+
+function loadSavedFilters() {
+    const savedFilters = Storage.get('scanFilters');
+    if (savedFilters) {
+        document.getElementById('scanMarket').value = savedFilters.market || 'all';
+        document.getElementById('scanType').value = savedFilters.type || 'momentum';
+        document.getElementById('volumeFilter').value = savedFilters.volume || 'any';
+        document.getElementById('timeFrame').value = savedFilters.timeFrame || '1d';
+    }
+}
+
+function applyScanFilters() {
+    const filters = {
+        market: document.getElementById('scanMarket').value,
+        type: document.getElementById('scanType').value,
+        priceMin: document.getElementById('priceMin').value,
+        priceMax: document.getElementById('priceMax').value,
+        volume: document.getElementById('volumeFilter').value,
+        timeFrame: document.getElementById('timeFrame').value
+    };
+    
+    Storage.set('scanFilters', filters);
+    showNotification('Filters applied successfully', 'success');
+}
+
+function resetFilters() {
+    document.getElementById('scanMarket').value = 'all';
+    document.getElementById('scanType').value = 'momentum';
+    document.getElementById('priceMin').value = '';
+    document.getElementById('priceMax').value = '';
+    document.getElementById('volumeFilter').value = 'any';
+    document.getElementById('timeFrame').value = '1d';
+    
+    Storage.remove('scanFilters');
+    showNotification('Filters reset', 'info');
+}
+
+async function scanMarkets() {
+    try {
+        showLoading();
+        document.getElementById('scanProgress').classList.remove('d-none');
+        document.getElementById('scanStatus').textContent = 'Scanning';
+        
+        const filters = Storage.get('scanFilters') || {};
+        const response = await fetch('/api/scanner/scan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(filters)
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            simulateScanProgress(data);
+        } else {
+            throw new Error('Scan failed');
+        }
+    } catch (error) {
+        console.error('Error scanning markets:', error);
+        showNotification('Failed to start scan', 'error');
+        document.getElementById('scanProgress').classList.add('d-none');
+    } finally {
+        hideLoading();
+    }
+}
+
+function simulateScanProgress(data) {
+    let progress = 0;
+    const totalStocks = data.total || 100;
+    let scannedCount = 0;
+    
+    scanInterval = setInterval(() => {
+        progress += Math.random() * 5;
+        scannedCount += Math.floor(Math.random() * 10);
+        
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(scanInterval);
+            completeScan(data);
+        }
+        
+        document.getElementById('scanBar').style.width = progress + '%';
+        document.getElementById('scanPercent').textContent = Math.round(progress) + '%';
+        document.getElementById('scanProgressText').textContent = `Scanning ${Math.min(scannedCount, totalStocks)} of ${totalStocks} stocks...`;
+        document.getElementById('stocksScanned').textContent = Math.min(scannedCount, totalStocks);
+    }, 300);
+}
+
+function completeScan(data) {
+    document.getElementById('scanProgress').classList.add('d-none');
+    document.getElementById('scanStatus').textContent = 'Complete';
+    document.getElementById('lastScan').textContent = formatDate(new Date(), 'time');
+    
+    scanResults = data.results || [];
+    document.getElementById('opportunitiesFound').textContent = scanResults.length;
+    
+    displayResults(scanResults);
+    showNotification(`Scan complete! Found ${scanResults.length} opportunities`, 'success');
+}
+
+function displayResults(results) {
+    const container = document.getElementById('scanResults');
+    
+    if (!results || results.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h5>No Opportunities Found</h5>
+                <p>Try adjusting your filters and scan again</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = results.map(stock => `
+        <div class="stock-item mb-2" onclick="viewStockDetails('${stock.symbol}')">
+            <div>
+                <div class="stock-symbol">${stock.symbol}</div>
+                <div class="stock-name">${stock.name || 'N/A'}</div>
+            </div>
+            <div class="text-end">
+                <div class="stock-price">${formatCurrency(stock.price || 0)}</div>
+                <div class="stock-change ${stock.change >= 0 ? 'positive' : 'negative'}">
+                    ${stock.change >= 0 ? '+' : ''}${stock.change || 0}%
+                </div>
+            </div>
+            <div class="text-end">
+                <div class="badge-modern badge-${getScoreBadgeClass(stock.score)}">
+                    Score: ${stock.score || 0}/100
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                    Vol: ${formatNumber(stock.volume || 0, 0)}
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function getScoreBadgeClass(score) {
+    if (score >= 80) return 'success-modern';
+    if (score >= 60) return 'info-modern';
+    if (score >= 40) return 'warning-modern';
+    return 'danger-modern';
+}
+
+function stopScan() {
+    if (scanInterval) {
+        clearInterval(scanInterval);
+        scanInterval = null;
+    }
+    document.getElementById('scanProgress').classList.add('d-none');
+    document.getElementById('scanStatus').textContent = 'Stopped';
+    showNotification('Scan stopped', 'warning');
+}
+
+async function viewStockDetails(symbol) {
+    try {
+        showLoading();
+        const response = await fetch(`/api/stock/${symbol}`);
+        if (response.ok) {
+            const data = await response.json();
+            displayStockDetails(data);
+            
+            const modal = new bootstrap.Modal(document.getElementById('stockDetailModal'));
+            modal.show();
+        }
+    } catch (error) {
+        console.error('Error loading stock details:', error);
+        showNotification('Failed to load stock details', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+function displayStockDetails(data) {
+    document.getElementById('modalStockSymbol').textContent = data.symbol;
+    
+    // Update metrics
+    const metricsContainer = document.getElementById('stockMetrics');
+    metricsContainer.innerHTML = `
+        <div class="mb-2" style="padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Price</div>
+            <div style="font-weight: 600;">${formatCurrency(data.price || 0)}</div>
+        </div>
+        <div class="mb-2" style="padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Volume</div>
+            <div style="font-weight: 600;">${formatNumber(data.volume || 0, 0)}</div>
+        </div>
+        <div class="mb-2" style="padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Market Cap</div>
+            <div style="font-weight: 600;">${formatCurrency(data.market_cap || 0)}</div>
+        </div>
+    `;
+    
+    // Update AI signals
+    const signalsContainer = document.getElementById('aiSignals');
+    if (data.ai_signals && data.ai_signals.length > 0) {
+        signalsContainer.innerHTML = data.ai_signals.map(signal => `
+            <div class="alert-modern alert-${signal.type}-modern mb-2" style="font-size: 0.875rem;">
+                <i class="fas fa-${signal.icon || 'info-circle'}"></i>
+                <span>${signal.message}</span>
+            </div>
+        `).join('');
+    } else {
+        signalsContainer.innerHTML = '<div style="color: var(--text-secondary); font-size: 0.875rem;">No AI signals available</div>';
+    }
+}
+
+function sortResults(by) {
+    console.log('Sorting by:', by);
+    // Implement sorting logic
+}
+
+function exportResults() {
+    if (scanResults.length === 0) {
+        showNotification('No results to export', 'warning');
+        return;
+    }
+    
+    downloadCSV(scanResults, `scan_results_${Date.now()}.csv`);
+    showNotification('Results exported successfully', 'success');
+}
+
+function addToWatchlist() {
+    showNotification('Added to watchlist', 'success');
+}
+
+function addToPortfolio() {
+    showNotification('Opening add to portfolio dialog...', 'info');
+}
+</script>
+{% endblock %}

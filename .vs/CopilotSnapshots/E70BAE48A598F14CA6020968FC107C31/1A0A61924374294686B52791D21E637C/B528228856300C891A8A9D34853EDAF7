@@ -1,0 +1,386 @@
+﻿{% extends "base.html" %}
+{% block title %}Portfolio - Trading Helper{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>
+                <i class="fas fa-wallet me-2 text-primary"></i>Portfolio Management
+            </h1>
+            <div class="btn-group">
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addPositionModal">
+                    <i class="fas fa-plus"></i> Add Position
+                </button>
+                <button type="button" class="btn btn-primary" onclick="refreshPortfolio()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-cog"></i> Actions
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="exportPortfolio()">
+                            <i class="fas fa-download"></i> Export Portfolio
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#uploadPortfolioModal">
+                            <i class="fas fa-upload"></i> Import Portfolio
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="analyzeAllPositions()">
+                            <i class="fas fa-brain"></i> AI Analysis
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <label for="userSelect" class="form-label">Select Portfolio</label>
+        <div class="input-group">
+            <select class="form-select" id="userSelect" onchange="loadUserPortfolio()">
+                <option value="">Select a user...</option>
+                <option value="default">Default Portfolio</option>
+            </select>
+            <button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#newUserModal">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="row text-center">
+            <div class="col-3">
+                <div class="text-muted small">Total Value</div>
+                <div class="h5 text-primary" id="totalValue">$0.00</div>
+            </div>
+            <div class="col-3">
+                <div class="text-muted small">Total P&L</div>
+                <div class="h5" id="totalPnL">$0.00</div>
+            </div>
+            <div class="col-3">
+                <div class="text-muted small">Day Change</div>
+                <div class="h5" id="dayChange">$0.00</div>
+            </div>
+            <div class="col-3">
+                <div class="text-muted small">Positions</div>
+                <div class="h5 text-info" id="positionCount">0</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Positions</h5>
+                <div class="btn-group btn-group-sm">
+                    <button type="button" class="btn btn-outline-primary" onclick="toggleView('table')">
+                        <i class="fas fa-table"></i> Table
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" onclick="toggleView('cards')">
+                        <i class="fas fa-th-large"></i> Cards
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="portfolioLoading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading portfolio...</span>
+                    </div>
+                    <p class="text-muted mt-2">Loading portfolio data...</p>
+                </div>
+                <div id="portfolioEmpty" class="text-center py-5 d-none">
+                    <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                    <h5>No positions found</h5>
+                    <p class="text-muted">Add your first position to get started with portfolio tracking.</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPositionModal">
+                        <i class="fas fa-plus"></i> Add Position
+                    </button>
+                </div>
+                <div id="portfolioTable" class="d-none">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Exchange</th>
+                                    <th>Quantity</th>
+                                    <th>Avg Cost</th>
+                                    <th>Current Price</th>
+                                    <th>Market Value</th>
+                                    <th>Unrealized P&L</th>
+                                    <th>% Change</th>
+                                    <th>AI Prediction</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolioTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="portfolioCards" class="d-none">
+                    <div class="row" id="portfolioCardsContainer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="addPositionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Position</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addPositionForm">
+                    <div class="mb-3">
+                        <label for="positionSymbol" class="form-label">Stock Symbol</label>
+                        <input type="text" class="form-control" id="positionSymbol" placeholder="e.g., AAPL, MSFT" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="positionExchange" class="form-label">Exchange</label>
+                        <select class="form-select" id="positionExchange" required>
+                            <option value="">Select Exchange</option>
+                            <option value="NASDAQ">NASDAQ</option>
+                            <option value="NSE">NSE</option>
+                            <option value="HKEX">HKEX</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="positionQuantity" class="form-label">Quantity</label>
+                            <input type="number" class="form-control" id="positionQuantity" min="1" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="positionAvgCost" class="form-label">Average Cost</label>
+                            <input type="number" class="form-control" id="positionAvgCost" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="addNewPosition()">Add Position</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="uploadPortfolioModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Portfolio</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="portfolioFile" class="form-label">Select CSV File</label>
+                    <input type="file" class="form-control" id="portfolioFile" accept=".csv" required>
+                    <div class="form-text">
+                        CSV format: Symbol, Exchange, Quantity, Avg_Cost
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="uploadUserId" class="form-label">User ID</label>
+                    <input type="text" class="form-control" id="uploadUserId" placeholder="Enter user ID" required>
+                </div>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>CSV Format:</strong> Symbol,Exchange,Quantity,Avg_Cost<br>
+                    Example: AAPL,NASDAQ,100,150.00
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="uploadPortfolio()">Upload</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="newUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Portfolio</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="newUserForm">
+                    <div class="mb-3">
+                        <label for="newUserId" class="form-label">Portfolio Name/ID</label>
+                        <input type="text" class="form-control" id="newUserId" placeholder="e.g., john_doe, family_portfolio" required>
+                        <div class="form-text">This will be used to identify your portfolio</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="createNewUser()">Create</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="positionDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Position Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="positionDetailsContent">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/portfolio.js') }}"></script>
+<script>
+// Direct debugging and portfolio loading
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Portfolio page loaded');
+    console.log('tradingHelper available:', !!window.tradingHelper);
+    
+    // Direct API test
+    async function testPortfolioAPI() {
+        try {
+            console.log('Testing portfolio API...');
+            const response = await fetch('/api/portfolio/demo');
+            const data = await response.json();
+            console.log('Portfolio API response:', data);
+            
+            // Update the portfolio display directly
+            if (data && data.positions) {
+                console.log('Found', data.positions.length, 'positions');
+                
+                // Show demo user in dropdown
+                const userSelect = document.getElementById('userSelect');
+                if (userSelect) {
+                    // Clear and add demo option
+                    userSelect.innerHTML = '<option value="">Select a user...</option>';
+                    const option = document.createElement('option');
+                    option.value = 'demo';
+                    option.textContent = 'Demo Portfolio (' + data.positions.length + ' positions)';
+                    userSelect.appendChild(option);
+                    userSelect.value = 'demo';
+                }
+                
+                // Update summary
+                document.getElementById('totalValue').textContent = '$' + (data.total_value || 0).toLocaleString(undefined, {minimumFractionDigits: 2});
+                document.getElementById('totalPnL').textContent = '$' + (data.total_pnl || 0).toLocaleString(undefined, {minimumFractionDigits: 2});
+                document.getElementById('positionCount').textContent = data.positions.length;
+                
+                // Hide loading, show table
+                document.getElementById('portfolioLoading').classList.add('d-none');
+                document.getElementById('portfolioTable').classList.remove('d-none');
+                
+                // Populate table
+                const tbody = document.getElementById('portfolioTableBody');
+                tbody.innerHTML = '';
+                data.positions.forEach(position => {
+                    const row = document.createElement('tr');
+                    const pnlClass = position.unrealized_pnl >= 0 ? 'text-success' : 'text-danger';
+                    row.innerHTML = `
+                        <td><strong>${position.symbol}</strong></td>
+                        <td><span class="badge bg-secondary">${position.exchange}</span></td>
+                        <td>${position.quantity}</td>
+                        <td>$${position.avg_cost.toFixed(2)}</td>
+                        <td>$${position.current_price.toFixed(2)}</td>
+                        <td>$${position.market_value.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+                        <td class="${pnlClass}">$${position.unrealized_pnl.toFixed(2)}</td>
+                        <td class="${pnlClass}">${position.unrealized_pnl_percent.toFixed(1)}%</td>
+                        <td><span class="badge bg-warning">${position.prediction}</span></td>
+                        <td><button class="btn btn-sm btn-outline-danger">Remove</button></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                console.log('Portfolio display updated successfully');
+            } else {
+                console.log('No portfolio data found');
+                document.getElementById('portfolioLoading').classList.add('d-none');
+                document.getElementById('portfolioEmpty').classList.remove('d-none');
+            }
+        } catch (error) {
+            console.error('Error testing portfolio API:', error);
+            document.getElementById('portfolioLoading').classList.add('d-none');
+            document.getElementById('portfolioEmpty').classList.remove('d-none');
+        }
+    }
+    
+    // Test immediately
+    testPortfolioAPI();
+    
+    // Also test add position function
+    window.testAddPosition = async function() {
+        try {
+            const data = { 
+                symbol: 'AMZN', 
+                exchange: 'NASDAQ', 
+                quantity: 5, 
+                avg_cost: 3000.0 
+            };
+            const response = await fetch('/api/portfolio/demo/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            console.log('Add position result:', result);
+            if (result.success) {
+                alert('Position added successfully!');
+                testPortfolioAPI(); // Refresh
+            }
+        } catch (error) {
+            console.error('Error adding position:', error);
+        }
+    };
+    
+    // Add position function
+    window.addNewPosition = async function() {
+        const symbol = document.getElementById('positionSymbol').value.trim().toUpperCase();
+        const exchange = document.getElementById('positionExchange').value;
+        const quantity = parseInt(document.getElementById('positionQuantity').value);
+        const avgCost = parseFloat(document.getElementById('positionAvgCost').value);
+        
+        if (!symbol || !exchange || !quantity || !avgCost) {
+            alert('Please fill in all fields');
+            return;
+        }
+        
+        try {
+            const data = { symbol, exchange, quantity, avg_cost: avgCost };
+            const response = await fetch('/api/portfolio/demo/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            console.log('Add position result:', result);
+            
+            if (result.success) {
+                alert('Position added successfully!');
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('addPositionModal'));
+                modal.hide();
+                // Clear form
+                document.getElementById('addPositionForm').reset();
+                // Refresh portfolio
+                testPortfolioAPI();
+            } else {
+                alert('Failed to add position: ' + (result.message || 'Unknown error'));
+            }
+        } catch (error) {
+            console.error('Error adding position:', error);
+            alert('Error adding position: ' + error.message);
+        }
+    };
+});
+</script>
+{% endblock %}
